@@ -1,0 +1,39 @@
+{
+    "name": "web-content-extract-mcp",
+    "version": "1.0.0",
+    "description": "MCP server for extracting web content using web-content-extract library",
+    "main": "build/index.js",
+    "bin": {
+        "web-content-extract-mcp": "build/index.js"
+    },
+    "files": [
+        "build/**/*"
+    ],
+    "scripts": {
+        "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+        "start": "node build/index.js",
+        "prepublishOnly": "npm run build"
+    },
+    "keywords": [
+        "mcp",
+        "web-content-extract",
+        "readability",
+        "seo",
+        "web-scraping",
+        "content-extraction"
+    ],
+    "author": "Your Name",
+    "license": "MIT",
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.0.0",
+        "web-content-extract": "^1.0.0",
+        "zod": "^3.0.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "typescript": "^5.0.0"
+    },
+    "engines": {
+        "node": ">=16.0.0"
+    }
+}

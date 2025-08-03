@@ -1,0 +1,13 @@
+{
+    "mcpServers": {
+        "web-extract": {
+            "command": "node",
+            "args": [
+                "e:/workspace/web-extract-mcp/build/index.js"
+            ],
+            "disabled": false,
+            "alwaysAllow": [],
+            "disabledTools": []
+        }
+    }
+}
