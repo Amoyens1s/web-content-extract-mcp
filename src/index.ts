@@ -15,10 +15,10 @@ server.tool(
   "extract_web_content",
   {
     url: z.string().url().describe("The URL of the web page to extract content from"),
-    includeSeo: z.boolean().optional().describe("Whether to include SEO metadata in the output (default: false)"),
+    includeSeo: z.boolean().optional().describe("Whether to include SEO metadata in the output (default: true)"),
     format: z.enum(["markdown", "json"]).optional().describe("Output format (default: markdown)")
   },
-  async ({ url, includeSeo = false, format = "markdown" }) => {
+  async ({ url, includeSeo = true, format = "markdown" }) => {
     try {
       // Extract content using web-content-extract library
       const result = await extractContent(url, includeSeo);

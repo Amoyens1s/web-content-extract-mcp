@@ -1,19 +1,28 @@
-# Web Content Extract MCP Server
+# web-content-extract-mcp
+
+[![npm version](https://img.shields.io/npm/v/web-content-extract-mcp.svg)](https://www.npmjs.com/package/web-content-extract-mcp)
+[![License](https://img.shields.io/npm/l/web-content-extract-mcp.svg)](LICENSE)
 
 A Model Context Protocol (MCP) server that provides web content extraction capabilities using the [web-content-extract](https://www.npmjs.com/package/web-content-extract) library.
 
-## Features
+## 🚀 Features
 
-- Extract clean content from web pages using Mozilla Readability
-- Enhanced SEO metadata extraction including meta tags, Open Graph, and Schema.org data
-- Multiple output formats: Markdown and JSON
-- Accessible via MCP protocol for integration with AI assistants
+- ✅ **Clean Content Extraction**: Extract main content from web pages using Mozilla Readability, filtering out ads, navigation, and other non-essential elements
+- ✅ **SEO Metadata Extraction**: Comprehensive SEO metadata extraction including:
+  - Standard meta tags (title, description, keywords, author)
+  - Open Graph metadata
+  - Schema.org itemprop metadata
+  - rel="author" links
+  - time tags for publication dates
+- ✅ **Multiple Output Formats**: Support for Markdown, YAML Front Matter, and JSON output
+- ✅ **MCP Integration**: Seamlessly integrate with AI assistants through the Model Context Protocol
+- ✅ **CLI Access**: Can be used directly via npx without installation
 
-## Installation
+## 📦 Installation
 
 ### As an MCP Server
 
-To use this as an MCP server, you need to configure it in your MCP settings:
+To use this as an MCP server, configure it in your MCP settings:
 
 ```json
 {
@@ -35,46 +44,53 @@ To use this as an MCP server, you need to configure it in your MCP settings:
 npm install web-content-extract-mcp
 ```
 
-## Usage
+## 🛠 Usage
 
 Once configured as an MCP server, you can use the `extract_web_content` tool:
 
 ```javascript
-// Extract basic content
+// Extract content (default: with SEO metadata, in Markdown format)
 {
   "url": "https://example.com"
 }
 
-// Extract content with SEO metadata
+// Extract content without SEO metadata
 {
   "url": "https://example.com",
-  "includeSeo": true
+  "includeSeo": false
 }
 
 // Extract content in JSON format
 {
   "url": "https://example.com",
-  "includeSeo": true,
   "format": "json"
 }
 ```
 
-## API
+### Command Line Usage
+
+You can also use it directly via npx:
+
+```bash
+npx web-content-extract-mcp
+```
+
+## 📚 API
 
 ### `extract_web_content` Tool
 
 **Parameters:**
 
 - `url` (string, required): The URL of the web page to extract content from
-- `includeSeo` (boolean, optional): Whether to include SEO metadata (default: false)
+- `includeSeo` (boolean, optional): Whether to include SEO metadata (default: true)
 - `format` (enum: "markdown" | "json", optional): Output format (default: "markdown")
 
 **Returns:**
 
 - Clean extracted content in the specified format
-- SEO metadata when requested
+- SEO metadata when requested (default behavior)
 
-## Development
+## 🧪 Development
 
 ### Prerequisites
 
@@ -84,7 +100,7 @@ Once configured as an MCP server, you can use the `extract_web_content` tool:
 ### Setup
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/Amoyens1s/web-content-extract-mcp.git
 cd web-content-extract-mcp
 npm install
 npm run build
@@ -102,34 +118,16 @@ npm run build
 npm start
 ```
 
-## Publishing to GitHub
+## 🤝 Contributing
 
-To initialize a new Git repository and push to GitHub:
+Contributions are welcome! Please feel free to submit issues, feature requests, and pull requests.
 
-```bash
-echo "# web-content-extract-mcp" >> README.md
-git init
-git add .
-git commit -m "first commit"
-git branch -M main
-git remote add origin git@github.com:Amoyens1s/web-content-extract-mcp.git
-git push -u origin main
-```
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a pull request
 
-## Publishing to npm
-
-To publish this MCP server to npm:
-
-```bash
-npm publish
-```
-
-After publishing, users can install and use it via npx:
-
-```bash
-npx web-content-extract-mcp
-```
-
-## License
+## 📄 License
 
 MIT
